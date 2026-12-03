@@ -1,0 +1,203 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "../src";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Geist Variable', sans-serif, 'Cormorant Garamond', Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--gold);
+  --color-primary-foreground: var(--background);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--ivory);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--gold-bright);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.12 0.026 277);
+  --foreground: oklch(0.88 0.027 87);
+  --card: oklch(0.17 0.03 277);
+  --secondary: oklch(0.21 0.033 277);
+  --muted: oklch(0.23 0.025 277);
+  --muted-foreground: oklch(0.66 0.02 273);
+  --accent: oklch(0.25 0.03 277);
+  --destructive: oklch(0.66 0.17 29);
+  --border: oklch(0.73 0.079 81 / 0.2);
+  --gold: oklch(0.71 0.083 81);
+  --gold-bright: oklch(0.86 0.08 85);
+  --gold-shadow: oklch(0.42 0.069 76);
+  --ivory: oklch(0.94 0.034 88);
+  --silver: oklch(0.77 0.024 273);
+  --instrument: oklch(0.16 0.028 277);
+  --ring-fine: oklch(0.71 0.076 82 / 0.28);
+  --ring-strong: oklch(0.76 0.08 82 / 0.63);
+  --selected-fill: oklch(0.73 0.082 82 / 0.08);
+  --nebula-veil: linear-gradient(180deg, oklch(0.1 0.025 277 / 0.25), oklch(0.1 0.025 277 / 0.08) 45%, oklch(0.1 0.025 277 / 0.75));
+  --solar-shadow: 0 0 14px oklch(0.81 0.09 85 / 0.24);
+  --radius: 6px;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  button, [role='button'] { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--gold-shadow); color: var(--ivory); }
+}
+
+.observatory { position: relative; isolation: isolate; min-height: 100svh; overflow: hidden; }
+.nebula-backdrop, .atmosphere-veil { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+.nebula-backdrop { object-fit: cover; opacity: 0.72; }
+.atmosphere-veil { z-index: -1; background: var(--nebula-veil); }
+.observatory-brand { position: absolute; top: 34px; left: 44px; display: grid; grid-template-columns: 28px auto; align-items: center; column-gap: 10px; }
+.observatory-brand > span:nth-child(2) { font-family: var(--font-display); font-size: 30px; font-weight: 400; color: var(--ivory); }
+.brand-emblem { color: var(--gold); font-size: 30px; grid-row: span 2; }
+.brand-subtitle { color: var(--muted-foreground); font-size: 7px; font-weight: 500; padding-top: 2px; }
+.edition-mark { position: absolute; top: 41px; right: 44px; display: flex; gap: 15px; align-items: center; color: var(--gold); font-size: 9px; }
+.edition-mark div { line-height: 1.7; }
+.edition-mark div span { display: block; font-size: 7px; color: var(--muted-foreground); }
+.edition-moon { font-size: 30px; font-family: var(--font-display); }
+.observatory-content { min-height: 100svh; padding: 113px 40px 100px; display: flex; align-items: center; justify-content: center; gap: 0; max-width: 1600px; margin: 0 auto; }
+.atlas-composition { width: min(800px, 76vh, 100%); flex-shrink: 0; position: relative; transition: width 850ms cubic-bezier(.22,1,.36,1); }
+.atlas-caption { display: flex; align-items: center; justify-content: center; gap: 19px; color: var(--gold); font-size: 9px; font-weight: 400; margin-bottom: 8px; }
+.atlas-caption > span { width: 34px; height: 1px; background: var(--ring-fine); }
+.wheel-stage { position: relative; aspect-ratio: 1; }
+.zodiac-wheel { width: 100%; height: 100%; display: block; overflow: visible; position: relative; }
+.background-orbits { width: 121%; height: 121%; position: absolute; top: -10.5%; left: -10.5%; fill: none; stroke: var(--ring-fine); stroke-width: 0.45; opacity: 0.45; pointer-events: none; }
+.background-orbits circle { stroke-dasharray: 2 9; }
+.ring-fine { stroke: var(--ring-fine); stroke-width: 0.65; }
+.ring-strong { stroke: var(--ring-strong); stroke-width: 0.9; }
+.orbit-exterior { stroke: var(--ring-fine); stroke-width: 1; }
+.tick-major { stroke: var(--ring-strong); stroke-width: 0.8; }
+.tick-minor { stroke: var(--ring-fine); stroke-width: 0.65; }
+.zodiac-sector { cursor: pointer; outline: none; }
+.sector-surface { fill: transparent; stroke: transparent; transition: fill 450ms, stroke 450ms; }
+.sector-divider { stroke: var(--ring-fine); stroke-width: 0.65; pointer-events: none; }
+.zodiac-glyph { color: var(--gold); width: 100%; height: 100%; transition: color 350ms, filter 350ms; }
+.zodiac-name { fill: var(--gold); font-family: var(--font-sans); font-weight: 400; font-size: 9px; opacity: 0.86; }
+.constellation polyline { stroke: var(--silver); opacity: 0.55; stroke-width: 0.75; transition: stroke 350ms, opacity 350ms; }
+.star-point { fill: var(--silver); }
+.star-halo { fill: var(--silver); opacity: 0.38; }
+.sector-ornament { stroke: var(--ring-strong); stroke-width: 0.7; }
+.zodiac-sector:hover .sector-surface, .zodiac-sector:focus-visible .sector-surface, .zodiac-sector.is-selected .sector-surface { fill: var(--selected-fill); stroke: var(--ring-strong); stroke-width: 0.65; }
+.zodiac-sector:hover .zodiac-glyph, .zodiac-sector:focus-visible .zodiac-glyph, .zodiac-sector.is-selected .zodiac-glyph { color: var(--ivory); }
+.zodiac-sector:hover .constellation polyline, .zodiac-sector.is-selected .constellation polyline { stroke: var(--gold-bright); opacity: 1; }
+.zodiac-sector:hover .star-point, .zodiac-sector.is-selected .star-point { fill: var(--ivory); }
+.zodiac-sector.is-selected .zodiac-name { fill: var(--ivory); opacity: 1; }
+.sacred-geometry { stroke: var(--ring-strong); stroke-width: 0.65; }
+.solar-ray { stroke: var(--gold); stroke-width: 0.8; opacity: 0.7; }
+.sun-body { stroke: var(--gold-bright); stroke-width: 0.5; }
+.sun-face { stroke: var(--gold-shadow); stroke-width: 0.8; }
+.orbital-star { fill: var(--gold-bright); }
+.central-orrery { transform-origin: 400px 400px; animation: solar-breath 9s ease-in-out infinite; pointer-events: none; }
+.cardinal-labels { fill: var(--muted-foreground); font-family: var(--font-display); font-size: 10px; opacity: 0.7; }
+.atlas-invitation { text-align: center; margin-top: 4px; }
+.invitation-star { color: var(--gold); font-size: 22px; display: block; margin-bottom: 10px; }
+.atlas-invitation p { font-family: var(--font-display); font-size: 25px; font-weight: 300; color: var(--foreground); margin: 0 0 9px; }
+.invitation-detail { color: var(--muted-foreground); font-size: 8px; }
+.observatory-marginalia { position: absolute; bottom: 29px; left: 44px; right: 44px; display: flex; align-items: center; justify-content: space-between; color: var(--muted-foreground); font-size: 7px; }
+.element-legend { display: flex; gap: 28px; align-items: center; }
+.element-legend > span { display: flex; gap: 7px; align-items: center; color: var(--gold); font-size: 16px; }
+.element-legend i { font-style: normal; color: var(--muted-foreground); font-size: 7px; }
+.has-reading .observatory-content { gap: 60px; }
+.has-reading .atlas-composition { width: min(52%, 680px); }
+.has-reading .atlas-caption { margin-bottom: 18px; }
+.has-reading .atlas-invitation { margin-top: 18px; }
+.celestial-reading { width: 430px; flex-shrink: 1; padding-top: 6px; animation: manuscript-arrive 800ms cubic-bezier(.22,1,.36,1) both; }
+.celestial-button { color: var(--muted-foreground); background: transparent; border-radius: 0; }
+.celestial-button:hover { color: var(--ivory); }
+.return-button { padding: 0; height: 28px; font-size: 10px; margin-bottom: 38px; }
+.return-button svg { width: 13px; height: 13px; }
+.reading-kicker { font-size: 8px; color: var(--gold); display: flex; gap: 10px; align-items: center; }
+.mini-star { font-size: 15px; }
+.reading-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 8px 0 0; }
+.reading-heading h1 { font-family: var(--font-display); font-size: 64px; font-weight: 300; line-height: 1.05; margin: 0; color: var(--ivory); }
+.reading-glyph { color: var(--gold); width: 64px; height: 64px; flex-shrink: 0; }
+.sign-dates { color: var(--muted-foreground); font-size: 11px; margin: 11px 0 17px; }
+.sign-attributes { display: flex; gap: 0; color: var(--gold); font-size: 9px; }
+.sign-attributes span + span::before { content: '·'; color: var(--muted-foreground); padding: 0 12px; }
+.manuscript-rule { position: relative; height: 1px; background: var(--border); margin: 30px 0 25px; }
+.manuscript-rule span { position: absolute; left: 50%; top: -9px; color: var(--gold); font-size: 15px; padding: 0 9px; background: var(--background); }
+.reading-tabs { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 4px; }
+.reading-tab { height: 40px; border-radius: 0; padding: 0 5px 15px; font-size: 10px; font-weight: 400; color: var(--muted-foreground); position: relative; gap: 6px; }
+.reading-tab svg { width: 12px; height: 12px; }
+.reading-tab:hover { color: var(--ivory); }
+.reading-tab[aria-selected='true'] { color: var(--gold-bright); }
+.reading-tab[aria-selected='true']::after { content: ''; position: absolute; height: 1px; bottom: -1px; left: 0; right: 0; background: var(--gold); }
+.reading-prose { min-height: 295px; animation: text-arrive 450ms ease both; }
+.reading-prose .reading-chapter { font-family: var(--font-sans); font-size: 8px; color: var(--gold); margin: 28px 0 13px; line-height: 1.5; }
+.reading-prose h2 { font-family: var(--font-display); font-size: 31px; font-weight: 400; line-height: 1.2; color: var(--ivory); margin: 0 0 18px; }
+.reading-prose > p:not(.reading-chapter) { color: var(--silver); font-family: var(--font-display); font-size: 19px; font-weight: 400; line-height: 1.6; margin: 0 0 16px; }
+.reading-prose > p:not(.reading-chapter):first-of-type::first-letter { font-size: 38px; }
+.reading-end { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid var(--border); color: var(--gold); font-size: 7px; }
+.reading-note { color: var(--muted-foreground); font-size: 8px; margin-top: 14px; }
+@keyframes solar-breath { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+@keyframes manuscript-arrive { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes text-arrive { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (min-width: 1600px) { .atlas-composition { width: min(850px, 77vh); } }
+@media (max-width: 1100px) {
+  .has-reading .observatory-content { gap: 32px; padding-left: 25px; padding-right: 25px; }
+  .has-reading .atlas-composition { width: 51%; }
+  .reading-heading h1 { font-size: 54px; }
+  .reading-prose > p:not(.reading-chapter) { font-size: 18px; }
+  .reading-tabs { gap: 0; }
+  .reading-tab { font-size: 9px; gap: 4px; }
+}
+@media (max-width: 760px) {
+  .observatory-brand { top: 24px; left: 23px; column-gap: 7px; grid-template-columns: 23px auto; }
+  .observatory-brand > span:nth-child(2) { font-size: 27px; }
+  .brand-emblem { font-size: 25px; }
+  .brand-subtitle { font-size: 6px; }
+  .edition-mark { top: 28px; right: 23px; gap: 8px; font-size: 7px; }
+  .edition-mark div span { font-size: 5px; }
+  .edition-moon { font-size: 25px; }
+  .observatory-content { padding: 120px 15px 115px; min-height: 100svh; }
+  .atlas-composition { width: min(100%, 550px); }
+  .atlas-caption { font-size: 8px; margin-bottom: 18px; }
+  .atlas-caption > span { width: 24px; }
+  .atlas-invitation { margin-top: 23px; }
+  .atlas-invitation p { font-size: 24px; }
+  .invitation-detail { font-size: 7px; }
+  .observatory-marginalia { left: 23px; right: 23px; bottom: 26px; font-size: 6px; flex-wrap: wrap; gap: 22px; justify-content: center; }
+  .observatory-marginalia > span { display: none; }
+  .element-legend { gap: 24px; }
+  .has-reading .observatory-content { display: flex; flex-direction: column; gap: 48px; padding: 118px 20px 105px; }
+  .has-reading .atlas-composition { width: min(100%, 440px); }
+  .has-reading .atlas-invitation { display: none; }
+  .has-reading .atlas-caption { margin-bottom: 17px; }
+  .celestial-reading { width: min(100%, 480px); padding: 0 8px; }
+  .return-button { margin-bottom: 30px; }
+  .reading-heading h1 { font-size: 58px; }
+  .reading-tab { font-size: 10px; padding-left: 2px; padding-right: 2px; }
+  .reading-prose { min-height: 300px; }
+  .reading-prose > p:not(.reading-chapter) { font-size: 20px; }
+  .reading-note { font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .edition-mark div span { max-width: 90px; }
+  .reading-tabs svg { display: none; }
+  .reading-heading h1 { font-size: 50px; }
+  .reading-glyph { font-size: 38px; }
+  .atlas-invitation p { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
